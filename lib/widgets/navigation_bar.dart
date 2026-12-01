@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../pages/login_page.dart';
+import '../services/auth_service.dart';
+import '../pages/cart_page.dart';
+import '../pages/account_page.dart';
+import '../pages/orders_page.dart';
 
 class DaisyNavigationBar extends StatelessWidget {
   const DaisyNavigationBar({super.key});
@@ -51,6 +58,86 @@ class DaisyNavigationBar extends StatelessWidget {
           _navButton('Upcoming Shows'),
 
           _navButton('Showtimes'),
+
+          const SizedBox(width: 20),
+
+          StreamBuilder<User?>(
+            stream: FirebaseAuth.instance.authStateChanges(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                );
+              }
+
+              if (snapshot.hasError) {
+                return const Text('Account unavailable');
+              }
+
+              final user = snapshot.data;
+
+              if (user == null) {
+                return TextButton(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const LoginPage(),
+                      ),
+                    );
+                  },
+                  child: const Text('Log In / Sign Up'),
+                );
+              }
+
+              return Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => const AccountPage(),
+                        ),
+                      );
+                    },
+                    child: const Text('My Account'),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => const OrdersPage(),
+                        ),
+                      );
+                    },
+                    child: const Text('My Orders'),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      await AuthService().logout();
+                    },
+                    child: const Text('Log Out'),
+                  ),
+                ],
+              );
+            },
+          ),
+
+          IconButton(
+            tooltip: 'My Cart',
+            icon: const Icon(Icons.shopping_cart_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const CartPage(),
+                ),
+              );
+            },
+          ),
+
         ],
       ),
     );
