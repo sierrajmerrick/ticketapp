@@ -5,7 +5,11 @@ import '../widgets/showtimes.dart';
 import '../widgets/upcoming_shows.dart';
 import '../widgets/policies.dart';
 import '../widgets/footer.dart';
+<<<<<<< HEAD
 import '../widgets/search_bar.dart';
+=======
+import '../widgets/calendar.dart';
+>>>>>>> origin/main
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -43,6 +47,7 @@ class _HomePageState extends State<HomePage> {
                   ShowsToday(),
                   Showtimes(),
                   UpcomingShows(),
+                  RoleBasedCalendar(isAdmin: true),
                   Policies(),
                   DaisyFooter(),
                 ],
