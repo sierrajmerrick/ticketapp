@@ -5,6 +5,7 @@ import '../widgets/showtimes.dart';
 import '../widgets/upcoming_shows.dart';
 import '../widgets/policies.dart';
 import '../widgets/footer.dart';
+import '../widgets/calendar.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -23,6 +24,7 @@ class HomePage extends StatelessWidget {
                   ShowsToday(),
                   Showtimes(),
                   UpcomingShows(),
+                  RoleBasedCalendar(isAdmin: true),
                   Policies(),
                   DaisyFooter(),
                 ],
