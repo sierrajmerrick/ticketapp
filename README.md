@@ -1,17 +1,21 @@
-# eventsapp
+# Daisy Chain Tickets
 
-A new Flutter project.
+## Stripe cart checkout
 
-## Getting Started
+The app's cart uses a Firebase HTTPS Function to create one Stripe Checkout
+Session for all selected shows. Prices and product names are validated and
+defined by the function; the client never sends prices or Stripe credentials.
 
-This project is a starting point for a Flutter application.
+Before deploying, configure a Stripe secret key for the Firebase project
+(use a test-mode key while testing), then deploy the function:
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+firebase functions:secrets:set STRIPE_SECRET_KEY
+firebase deploy --only functions
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The Flutter app posts to the function in the `us-central1` region. If the
+Firebase project or region changes, update the endpoint in
+`lib/services/stripe_checkout_service.dart`. The function currently redirects
+successful and cancelled payments to the Firebase Hosting `web.app` domain;
+update its `appUrl` in `functions/index.js` if the app uses another domain.

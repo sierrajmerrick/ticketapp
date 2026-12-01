@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../data/cart_store.dart';
+import '../pages/cart_page.dart';
 import '../theme/app_colors.dart';
 
 class DaisyNavigationBar extends StatelessWidget {
@@ -8,14 +11,10 @@ class DaisyNavigationBar extends StatelessWidget {
   Widget _navButton(String label) {
     return TextButton(
       onPressed: () {},
-      style: TextButton.styleFrom(
-        foregroundColor: AppColors.textPrimary,
-      ),
+      style: TextButton.styleFrom(foregroundColor: AppColors.textPrimary),
       child: Text(
         label,
-        style: GoogleFonts.tinos(
-          color: AppColors.textPrimary,
-        ),
+        style: GoogleFonts.tinos(color: AppColors.textPrimary),
       ),
     );
   }
@@ -45,12 +44,34 @@ class DaisyNavigationBar extends StatelessWidget {
           const Spacer(),
 
           _navButton('Policies'),
-          
+
           _navButton('Deals'),
 
           _navButton('Upcoming Shows'),
 
           _navButton('Showtimes'),
+
+          AnimatedBuilder(
+            animation: cartStore,
+            builder: (context, _) => IconButton(
+              tooltip: 'Open cart',
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (context) => const CartPage(),
+                  ),
+                );
+              },
+              icon: Badge(
+                label: Text('${cartStore.itemCount}'),
+                isLabelVisible: cartStore.itemCount > 0,
+                child: const Icon(
+                  Icons.shopping_cart_outlined,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../models/show.dart';
 import '../theme/app_colors.dart';
+import '../data/cart_store.dart';
 import 'payment_popup.dart';
 
 class ShowModal extends StatelessWidget {
   final Show show;
 
-  const ShowModal({
-    super.key,
-    required this.show,
-  });
+  const ShowModal({super.key, required this.show});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +49,7 @@ class ShowModal extends StatelessWidget {
                       ),
                     );
                   },
-                ), 
+                ),
               ),
               const SizedBox(height: 20),
 
@@ -63,7 +62,6 @@ class ShowModal extends StatelessWidget {
                 ),
               ),
 
-
               const SizedBox(height: 20),
 
               Text(
@@ -73,10 +71,7 @@ class ShowModal extends StatelessWidget {
 
               const SizedBox(height: 8),
 
-              Text(
-                'Time: ${show.time}',
-                style: const TextStyle(fontSize: 16),
-              ),
+              Text('Time: ${show.time}', style: const TextStyle(fontSize: 16)),
 
               const SizedBox(height: 8),
 
@@ -100,6 +95,25 @@ class ShowModal extends StatelessWidget {
             Navigator.pop(context);
           },
           child: const Text('Close'),
+        ),
+
+        OutlinedButton.icon(
+          onPressed: () {
+            final messenger = ScaffoldMessenger.of(context);
+            final added = cartStore.add(show);
+            Navigator.pop(context);
+            messenger.showSnackBar(
+              SnackBar(
+                content: Text(
+                  added
+                      ? '${show.title} added to cart'
+                      : 'Maximum ticket quantity reached',
+                ),
+              ),
+            );
+          },
+          icon: const Icon(Icons.add_shopping_cart),
+          label: const Text('Add to Cart'),
         ),
 
         ElevatedButton(
