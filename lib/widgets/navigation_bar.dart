@@ -6,11 +6,22 @@ import '../pages/cart_page.dart';
 import '../theme/app_colors.dart';
 
 class DaisyNavigationBar extends StatelessWidget {
-  const DaisyNavigationBar({super.key});
+  const DaisyNavigationBar({
+    super.key,
+    required this.onPoliciesPressed,
+    required this.onDealsPressed,
+    required this.onUpcomingShowsPressed,
+    required this.onShowtimesPressed,
+  });
 
-  Widget _navButton(String label) {
+  final VoidCallback onPoliciesPressed;
+  final VoidCallback onDealsPressed;
+  final VoidCallback onUpcomingShowsPressed;
+  final VoidCallback onShowtimesPressed;
+
+  Widget _navButton(String label, VoidCallback onPressed) {
     return TextButton(
-      onPressed: () {},
+      onPressed: onPressed,
       style: TextButton.styleFrom(foregroundColor: AppColors.textPrimary),
       child: Text(
         label,
@@ -43,13 +54,13 @@ class DaisyNavigationBar extends StatelessWidget {
           ),
           const Spacer(),
 
-          _navButton('Policies'),
+          _navButton('Policies', onPoliciesPressed),
 
-          _navButton('Deals'),
+          _navButton('Deals', onDealsPressed),
 
-          _navButton('Upcoming Shows'),
+          _navButton('Upcoming Shows', onUpcomingShowsPressed),
 
-          _navButton('Showtimes'),
+          _navButton('Showtimes', onShowtimesPressed),
 
           AnimatedBuilder(
             animation: cartStore,
