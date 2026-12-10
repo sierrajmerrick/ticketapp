@@ -160,7 +160,7 @@ class _HomePageState extends State<HomePage> {
                                   .toList(),
                             ),
                           ),
-                          KeyedSubtree(key: _dealsKey, child: Deals()),
+                          KeyedSubtree(key: _dealsKey, child: const Deals()),
                         ],
                         EventsCalendar(
                           shows: shows,
