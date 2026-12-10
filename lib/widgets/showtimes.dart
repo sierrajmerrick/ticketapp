@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../models/show.dart';
 import '../theme/app_colors.dart';
 
 class Showtimes extends StatelessWidget {
-  const Showtimes({super.key});
+  const Showtimes({super.key, required this.shows});
+
+  final List<Show> shows;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +30,8 @@ class Showtimes extends StatelessWidget {
             runSpacing: 20,
             alignment: WrapAlignment.center,
             children: [
-              _showtimeCard('The Phantom Show', '7:00 PM'),
-              _showtimeCard('Magic Nights', '8:30 PM'),
-              _showtimeCard('Comedy Live', '9:00 PM'),
+              for (final show in shows)
+                if (show.time.isNotEmpty) _showtimeCard(show.title, show.time),
             ],
           ),
         ],
@@ -58,10 +61,7 @@ class Showtimes extends StatelessWidget {
 
           Text(
             time,
-            style: const TextStyle(
-              color: AppColors.primary,
-              fontSize: 18,
-            ),
+            style: const TextStyle(color: AppColors.primary, fontSize: 18),
           ),
         ],
       ),

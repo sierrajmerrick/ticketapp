@@ -3,8 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../models/show.dart';
 import '../theme/app_colors.dart';
-import '../data/cart_store.dart';
 import 'payment_popup.dart';
+import '../models/cart_item.dart';
+import '../services/cart_service.dart';
 
 class ShowModal extends StatelessWidget {
   final Show show;
@@ -87,9 +88,11 @@ class ShowModal extends StatelessWidget {
           ),
         ),
       ),
+
       actionsAlignment: MainAxisAlignment.center,
 
       actions: [
+        // Close
         TextButton(
           onPressed: () {
             Navigator.pop(context);
@@ -97,37 +100,50 @@ class ShowModal extends StatelessWidget {
           child: const Text('Close'),
         ),
 
+        // Add to Cart
         OutlinedButton.icon(
           onPressed: () {
             final messenger = ScaffoldMessenger.of(context);
-            final added = cartStore.add(show);
-            Navigator.pop(context);
-            messenger.showSnackBar(
-              SnackBar(
-                content: Text(
-                  added
-                      ? '${show.title} added to cart'
-                      : 'Maximum ticket quantity reached',
-                ),
+
+            CartService.instance.addItem(
+              CartItem(
+                showId: show.id,
+                title: show.title,
+                unitPrice: show.price.toDouble(),
+                quantity: 1,
               ),
             );
-          },
-          icon: const Icon(Icons.add_shopping_cart),
-          label: const Text('Add to Cart'),
-        ),
 
-        ElevatedButton(
-          onPressed: () {
-            final navigator = Navigator.of(context);
-            final navigatorContext = navigator.context;
+            Navigator.of(context).pop();
 
-            navigator.pop();
-
-            showDialog(
-              context: navigatorContext,
-              builder: (dialogContext) => PaymentPopup(show: show),
+            messenger.showSnackBar(
+              const SnackBar(content: Text('Ticket added to cart!')),
             );
           },
+
+          icon: const Icon(Icons.add_shopping_cart),
+          label: const Text('Add to Cart'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.primary,
+            side: const BorderSide(color: AppColors.primary),
+          ),
+        ),
+
+        // Buy Ticket
+        ElevatedButton(
+          onPressed: show.stripeLink.isEmpty
+              ? null
+              : () {
+                  final navigator = Navigator.of(context);
+                  final navigatorContext = navigator.context;
+
+                  navigator.pop();
+
+                  showDialog(
+                    context: navigatorContext,
+                    builder: (dialogContext) => PaymentPopup(show: show),
+                  );
+                },
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,

@@ -14,9 +14,15 @@ class StripeCheckoutService {
       _endpoint,
       headers: const {'Content-Type': 'application/json'},
       body: jsonEncode({
-        'items': items
-            .map((item) => {'showId': item.show.id, 'quantity': item.quantity})
-            .toList(),
+        'items': items.map((item) {
+          final showId = int.tryParse(item.show.id);
+          if (showId == null) {
+            throw const FormatException(
+              'This show is unavailable in the legacy checkout catalog.',
+            );
+          }
+          return {'showId': showId, 'quantity': item.quantity};
+        }).toList(),
       }),
     );
 

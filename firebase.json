@@ -8,7 +8,8 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "firestore.rules"
     ],
     "rewrites": [
       {
@@ -16,5 +17,21 @@
         "destination": "/index.html"
       }
     ]
+  },
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "eventsappfinalproj",
+          "configurations": {
+            "web": "1:487094830289:web:9bf0b05c93325866b9f1f0"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "rules": "firestore.rules"
   }
 }
