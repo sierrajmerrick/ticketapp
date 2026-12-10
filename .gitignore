@@ -12,6 +12,25 @@
 .swiftpm/
 migrate_working_dir/
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase local configuration and cache
+.firebase/
+/lib/firebase_options.dart
+
+# Firebase service account credentials
+*service-account*.json
+*serviceAccountKey*.json
+firebase-adminsdk-*.json
+
+# Private keys
+*.pem
+*.p12
+*.p8
+
 # IntelliJ related
 *.iml
 *.ipr

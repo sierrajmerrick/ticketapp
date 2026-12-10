@@ -15,7 +15,7 @@ class CartItem {
 class CartStore extends ChangeNotifier {
   static const maxQuantity = 99;
 
-  final Map<int, int> _quantities = {};
+  final Map<String, int> _quantities = {};
 
   List<CartItem> get items => sampleShows
       .where((show) => _quantities.containsKey(show.id))

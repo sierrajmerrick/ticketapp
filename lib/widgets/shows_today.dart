@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../models/show.dart';
 import '../theme/app_colors.dart';
+import 'show_card.dart';
 
 class ShowsToday extends StatelessWidget {
-  const ShowsToday({super.key});
+  const ShowsToday({super.key, required this.shows});
+
+  final List<Show> shows;
 
   @override
   Widget build(BuildContext context) {
@@ -24,27 +29,18 @@ class ShowsToday extends StatelessWidget {
 
           const SizedBox(height: 30),
 
-          Container(
-            width: 800,
-            height: 280,
-            decoration: BoxDecoration(
-              color: AppColors.card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: AppColors.primary,
-                width: 2,
-              ),
+          if (shows.isEmpty)
+            const Text('No shows are scheduled for today.')
+          else
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 20,
+              runSpacing: 20,
+              children: [
+                for (final show in shows)
+                  SizedBox(height: 280, child: ShowCard(show: show)),
+              ],
             ),
-            child: const Center(
-              child: Text(
-                'Featured Show',
-                style: TextStyle(
-                  fontFamily: 'Times New Roman',
-                  fontSize: 28,
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
