@@ -19,6 +19,7 @@ migrate_working_dir/
 
 # Firebase local configuration and cache
 .firebase/
+/lib/firebase_options.dart
 
 # Firebase service account credentials
 *service-account*.json

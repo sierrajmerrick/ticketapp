@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -11,10 +10,7 @@ import '../services/cart_service.dart';
 class ShowModal extends StatelessWidget {
   final Show show;
 
-  const ShowModal({
-    super.key,
-    required this.show,
-  });
+  const ShowModal({super.key, required this.show});
 
   @override
   Widget build(BuildContext context) {
@@ -76,10 +72,7 @@ class ShowModal extends StatelessWidget {
 
               const SizedBox(height: 8),
 
-              Text(
-                'Time: ${show.time}',
-                style: const TextStyle(fontSize: 16),
-              ),
+              Text('Time: ${show.time}', style: const TextStyle(fontSize: 16)),
 
               const SizedBox(height: 8),
 
@@ -114,7 +107,7 @@ class ShowModal extends StatelessWidget {
 
             CartService.instance.addItem(
               CartItem(
-                showId: show.id.toString(),
+                showId: show.id,
                 title: show.title,
                 unitPrice: show.price.toDouble(),
                 quantity: 1,
@@ -124,35 +117,33 @@ class ShowModal extends StatelessWidget {
             Navigator.of(context).pop();
 
             messenger.showSnackBar(
-              const SnackBar(
-                content: Text('Ticket added to cart!'),
-              ),
+              const SnackBar(content: Text('Ticket added to cart!')),
             );
           },
-          
+
           icon: const Icon(Icons.add_shopping_cart),
           label: const Text('Add to Cart'),
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.primary,
-            side: const BorderSide(
-              color: AppColors.primary,
-            ),
+            side: const BorderSide(color: AppColors.primary),
           ),
         ),
 
         // Buy Ticket
         ElevatedButton(
-          onPressed: () {
-            final navigator = Navigator.of(context);
-            final navigatorContext = navigator.context;
+          onPressed: show.stripeLink.isEmpty
+              ? null
+              : () {
+                  final navigator = Navigator.of(context);
+                  final navigatorContext = navigator.context;
 
-            navigator.pop();
+                  navigator.pop();
 
-            showDialog(
-              context: navigatorContext,
-              builder: (dialogContext) => PaymentPopup(show: show),
-            );
-          },
+                  showDialog(
+                    context: navigatorContext,
+                    builder: (dialogContext) => PaymentPopup(show: show),
+                  );
+                },
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,

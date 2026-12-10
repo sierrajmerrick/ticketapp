@@ -2,7 +2,7 @@ import '../models/show.dart';
 
 final List<Show> sampleShows = [
   Show(
-    id: 1,
+    id: '1',
     title: 'Magic Night',
     description: 'Experience an unforgettable evening of magic.',
     date: DateTime(2026, 11, 20),
@@ -16,7 +16,7 @@ final List<Show> sampleShows = [
     artist: 'The Magic Brothers',
   ),
   Show(
-    id: 2,
+    id: '2',
     title: 'Comedy Live',
     description: 'Enjoy a night full of laughter and entertainment.',
     date: DateTime(2026, 11, 22),
@@ -29,7 +29,7 @@ final List<Show> sampleShows = [
     artist: 'Comedy Live',
   ),
   Show(
-    id: 3,
+    id: '3',
     title: 'Rock Festival',
     description: 'An incredible night of live rock music.',
     date: DateTime(2026, 11, 25),
